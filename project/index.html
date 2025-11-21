@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SociaLink - Connect & Share</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="auth-modal" class="modal active">
+        <div class="modal-content">
+            <h2>Welcome to SociaLink</h2>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="Username" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        
+        <nav class="navbar">
+            <h1 class="logo">SociaLink</h1>
+            <div class="nav-links">
+                <a href="#feed" class="active">🏠 Feed</a>
+                <a href="#friends">👥 Friends</a>
+                <a href="#messages">✉️ Messages</a>
+            </div>
+            <div class="user-profile">
+                <span>Hello, User!</span>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            
+            <aside class="sidebar left-sidebar">
+                <h3>👥 Friends Online</h3>
+                <ul id="friends-list">
+                    <li><div class="online-indicator"></div> Alice</li>
+                    <li><div class="online-indicator"></div> Bob</li>
+                </ul>
+            </aside>
+
+            <main class="feed-area">
+                
+                <section class="post-creator">
+                    <h3>What's on your mind?</h3>
+                    <textarea id="post-text" placeholder="Share something inspiring..."></textarea>
+                    <input type="file" id="post-image" accept="image/*">
+                    <button id="submit-post-btn">Post</button>
+                    <div id="image-preview" class="image-preview-area hidden"></div>
+                </section>
+                
+                <section id="posts-feed" class="posts-feed">
+                    <article class="post">
+                        <div class="post-header">
+                            <span class="post-username">ExampleUser</span>
+                            <span class="post-time">1 hour ago</span>
+                        </div>
+                        <p class="post-content">Just enjoying the beautiful sunset today! Life is good.</p>
+                        <div class="post-image-container">
+                            <img src="placeholder.jpg" alt="A beautiful sunset" class="post-image">
+                        </div>
+                        <div class="post-actions">
+                            <button class="like-btn">❤️ Like (12)</button>
+                            <button class="comment-btn">💬 Comment</button>
+                        </div>
+                    </article>
+                </section>
+            </main>
+
+            <aside class="sidebar right-sidebar">
+                <h3>✉️ Recent Chats</h3>
+                <ul>
+                    <li>John Doe: See you tomorrow!</li>
+                    <li>Jane Smith: Did you get the file?</li>
+                </ul>
+            </aside>
+        </div>
+
+    </div>
+</body>
+</html>

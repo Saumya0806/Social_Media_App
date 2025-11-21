@@ -1,0 +1,346 @@
+/* --- Global Styles & Reset --- */
+:root {
+    --primary-color: #4CAF50; /* Green - Attractive & Fresh */
+    --accent-color: #FF9800; /* Orange - For highlights */
+    --bg-color: #f4f7f6;     /* Light background */
+    --card-bg: #ffffff;      /* White for cards */
+    --text-color: #333;
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: var(--card-bg);
+    padding: 15px 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.user-profile span {
+    margin-right: 15px;
+    font-weight: 600;
+}
+
+#logout-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#logout-btn:hover {
+    background-color: darken(var(--accent-color), 10%);
+}
+
+/* --- Main Layout (Dynamic) --- */
+.main-content {
+    display: grid;
+    /* 250px sidebar | Flexible feed | 250px sidebar */
+    grid-template-columns: 250px 1fr 250px; 
+    gap: 30px;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* --- Sidebars (Friends & Messages) --- */
+.sidebar {
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    height: fit-content; /* Important for sticky */
+    position: sticky;
+    top: 80px; /* Aligns below the sticky navbar */
+}
+
+.sidebar h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sidebar li:hover {
+    background-color: #f8f8f8;
+}
+
+.online-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* --- Post Creation & Feed --- */
+.feed-area {
+    min-width: 0; /* Ensures flex/grid items don't overflow */
+}
+
+/* "What's on your mind" Section */
+.post-creator {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.post-creator h3 {
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+#post-text {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 1em;
+    margin-bottom: 10px;
+    transition: border-color 0.3s;
+}
+
+#post-text:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+#post-image {
+    display: block;
+    margin-bottom: 15px;
+}
+
+#submit-post-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.05em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#submit-post-btn:hover {
+    background-color: #388E3C; /* Darker green */
+}
+
+#submit-post-btn:active {
+    transform: translateY(1px);
+}
+
+.image-preview-area {
+    margin-top: 15px;
+    border: 2px dashed #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.image-preview-area img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+/* --- Individual Post Card --- */
+.post {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.post-username {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+.post-time {
+    color: #999;
+    font-size: 0.85em;
+}
+
+.post-content {
+    margin-bottom: 15px;
+}
+
+.post-image-container {
+    max-height: 500px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.post-image {
+    width: 100%;
+    /* Dynamically fit image: This is key! */
+    height: auto; 
+    display: block;
+}
+
+.post-actions button {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.post-actions .like-btn:hover {
+    background-color: #ffebee;
+    border-color: #E57373;
+    color: #E57373;
+}
+
+/* --- Modal for Registration/Login --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s;
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.modal-content button:hover {
+    background-color: #388E3C;
+}
+
+.modal-content p {
+    margin-top: 15px;
+}
